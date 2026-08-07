@@ -1,0 +1,39 @@
+{
+  "streams": [
+    {
+      "id": "front_door",
+      "name": "Front Door",
+      "source": 0,
+      "width": 1280,
+      "height": 720,
+      "enabled": true
+    }
+  ],
+  "detection": {
+    "model_path": "models/yolo11n.engine",
+    "confidence": 0.35,
+    "classes": ["person", "car", "truck", "backpack", "handbag", "suitcase"],
+    "min_box_area": 2500,
+    "cooldown_seconds": 5.0
+  },
+  "embedding": {
+    "model_name": "ViT-B-32",
+    "pretrained": "openai",
+    "device": "cpu"
+  },
+  "vectordb": {
+    "path": "chroma",
+    "collection": "security_events"
+  },
+  "llm": {
+    "provider": "ollama",
+    "host": "http://localhost:11434",
+    "model": "qwen3.5:2b",
+    "timeout_seconds": 180
+  },
+  "paths": {
+    "crops": "crops",
+    "alerts": "alerts",
+    "benchmarks": "benchmarks"
+  }
+}
